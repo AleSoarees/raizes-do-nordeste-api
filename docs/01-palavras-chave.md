@@ -1,80 +1,40 @@
-# \# Palavras-chave do estudo de caso
+﻿# Palavras-chave do estudo de caso
 
-# 
+## Quem usa o sistema
+- Cliente (app, totem, web)
+- Atendente (balcão)
+- Cozinha
+- Gerente da unidade
+- Administrador / matriz
+- Gateway de pagamento (sistema externo)
 
-# \## Quem usa o sistema
+## Canais de pedido
+- APP, TOTEM, BALCAO, PICKUP, WEB
 
-# \- Cliente (app, totem, web)
+## O que muda entre unidades
+- Cozinha completa x formato reduzido
+- Cardápio próprio por unidade
+- Estoque local
+- Produtos sazonais (período junino)
+- Receitas com variação regional
 
-# \- Atendente (balcao)
+## O que a matriz precisa ver
+- Vendas por unidade e por região
+- Produtos mais consumidos
+- Relatórios financeiros
+- Auditoria de operações sensíveis (cancelamentos, descontos, ajustes)
 
-# \- Cozinha
+## Pagamento
+- Desacoplado, serviço externo
+- Solicita, recebe confirmação ou negativa, registra, atualiza status
+- Tratar falhas
 
-# \- Gerente da unidade
+## Dados do cliente (LGPD)
+- Consentimento explícito
+- Anonimização
+- Auditoria de acessos
+- Fidelização: pontos, descontos progressivos, campanhas segmentadas
 
-# \- Administrador / matriz
-
-# \- Gateway de pagamento (sistema externo)
-
-# 
-
-# \## Canais de pedido
-
-# \- APP, TOTEM, BALCAO, PICKUP, WEB
-
-# 
-
-# \## O que muda entre unidades
-
-# \- Cozinha completa x formato reduzido
-
-# \- Cardapio proprio por unidade
-
-# \- Estoque local
-
-# \- Produtos sazonais (periodo junino)
-
-# \- Receitas com variacao regional
-
-# 
-
-# \## O que a matriz precisa ver
-
-# \- Vendas por unidade e por regiao
-
-# \- Produtos mais consumidos
-
-# \- Relatorios financeiros
-
-# \- Auditoria de operacoes sensiveis (cancelamentos, descontos, ajustes)
-
-# 
-
-# \## Pagamento
-
-# \- Desacoplado, servico externo
-
-# \- Solicita, recebe confirmacao ou negativa, registra, atualiza status
-
-# \- Tratar falhas
-
-# 
-
-# \## Dados do cliente (LGPD)
-
-# \- Consentimento explicito
-
-# \- Anonimizacao
-
-# \- Auditoria de acessos
-
-# \- Fidelizacao: pontos, descontos progressivos, campanhas segmentadas
-
-# 
-
-# \## Qualidade do sistema
-
-# \- Alta disponibilidade em horario de pico
-
-# \- Robusto, escalavel, tolerante a falhas
-
+## Qualidade do sistema
+- Alta disponibilidade em horário de pico
+- Robusto, escalável, tolerante a falhas
