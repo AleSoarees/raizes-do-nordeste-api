@@ -9,7 +9,7 @@
 | RN03 | Unidade ou produto inexistente retorna 404; unidade inativa, produto fora do cardápio da unidade ou fora do período sazonal retorna 409 |
 | RN04 | O preço de cada item vem do cardápio da unidade no momento da compra e fica gravado no pedido; total = soma de (quantidade × preço) menos o desconto |
 | RN05 | O pedido nasce com status AGUARDANDO_PAGAMENTO |
-| RN06 | APP e WEB exigem cliente identificado; TOTEM, BALCAO e PICKUP aceitam cliente não identificado; `identificacao` (mesa ou senha) é opcional |
+| RN06 |APP e WEB exigem cliente identificado; TOTEM, BALCAO e PICKUP aceitam cliente não identificado, sempre com o pedido criado por usuário autenticado (no totem, um usuário de serviço da unidade com perfil ATENDENTE); `identificacao` (mesa ou senha) é opcional |
 
 ## 2. Status do pedido
 
@@ -40,7 +40,7 @@
 | ID | Regra |
 |---|---|
 | RN15 | Pontos só para cliente identificado com consentimento, creditados após pagamento aprovado: 1 ponto a cada R$ 1,00 pago |
-| RN16 | Resgate: cada ponto vale R$ 0,05 de desconto, exige saldo e consentimento e não pode passar o valor do pedido; os pontos saem ao criar o pedido e voltam se ele for cancelado |
+| RN16 | Resgate (Projetado, sem implementação): cada ponto vale R$ 0,05 de desconto, exige saldo e consentimento e não pode passar o valor do pedido; os pontos saem ao criar o pedido e voltam se ele for cancelado |
 | RN17 | Cada pedido aceita no máximo um desconto (resgate de pontos ou promoção). A promoção é descrita como regra documentada, sem implementação |
 
 ## 6. LGPD e auditoria
@@ -65,3 +65,4 @@
 - **D08 (descontos):** um desconto por pedido, para evitar combinações complexas (RN17).
 - **D09 (status por perfil):** a cozinha prepara, o atendente entrega e o sistema muda o status após o pagamento (RN08).
 - **D10 (contrato do pedido):** O contrato adotado reúne: `unidadeId`, `canalPedido`, `clienteId` (opcional), `itens` e `formaPagamento`.
+- **D11 (autenticação no totem):** o totem não é um usuário do estudo de caso. Para manter a autorização por perfil em todos os endpoints, ele usa credenciais de um usuário de serviço da unidade com perfil ATENDENTE (RN06).
