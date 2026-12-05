@@ -88,8 +88,8 @@
 | Nível | Itens |
 |---|---|
 | Implementado (núcleo) | RF01 a RF05, RF08 a RF11, RF13 a RF20, RF22 a RF28, RF30, RF31, RF38, RF40 |
-| Implementado (versão simples) | RF29, RF32, RF34, RF39 |
-| Projetado (modelado e documentado, sem código) | RF06, RF07, RF12, RF21, RF33, RF35, RF36, RF37, RF41; descontos progressivos e campanhas segmentadas por idade e perfil (estudo de caso, seção 4) |
+| Implementado (versão simples) | RF29, RF34, RF39 |
+| Projetado (modelado e documentado, sem código) | RF06, RF07, RF12, RF21,  RF32, RF33, RF35, RF36, RF37, RF41; descontos progressivos e campanhas segmentadas por idade e perfil (estudo de caso, seção 4) |
 | Proposto (apenas descrito) | Metas e indicadores de desempenho por unidade (seção 3); agendamento de retirada para pedidos antecipados do aplicativo (seção 2); notificação ao cliente quando o pedido ficar pronto; alta disponibilidade e escalabilidade em produção (seção 6) |
 
 **Observação:** RF17 é atendido como filtro de status e ordenação da listagem do RF20, sem endpoint próprio.
