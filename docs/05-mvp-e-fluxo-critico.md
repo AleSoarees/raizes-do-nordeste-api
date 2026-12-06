@@ -1,9 +1,7 @@
 # MVP e Fluxo Crítico
 
-**Fluxo A: Pedido → Pagamento mock → Atualização de status.** 
-
+**Fluxo: Pedido → Pagamento mock → Atualização de status.**
 ## Passos do fluxo
-
 
 | # | Passo | Endpoint (provisório) | Requisitos | Regras |
 |---|---|---|---|---|
@@ -33,23 +31,22 @@
 | CLIENTE | Consulta o cardápio, cria o pedido, paga, acompanha e cancela o próprio pedido em AGUARDANDO_PAGAMENTO |
 | ATENDENTE | Cria pedidos no balcão e no totem (por usuário de serviço da unidade), solicita o pagamento desses pedidos, marca ENTREGUE e cancela pedidos da unidade |
 | COZINHA | Lista os pedidos da unidade e marca PRONTO |
-| GERENTE | Cancela pedidos e controla o estoque da sua unidade |
-| ADMIN | Mantém o catálogo, as unidades e os usuários |
+| GERENTE | Cancela pedidos e registra a entrada de estoque da sua unidade |
+| ADMIN | Mantém o sistema; unidades, catálogo e usuários vêm do seed (a gestão pela API é projetada) |
 | Gateway (sistema externo) | Aprova, recusa ou falha, simulado pelo mock |
 
 ## O que acompanha o fluxo no MVP
 
 - Autenticação com token e autorização por perfil em todos os endpoints.
-- Estoque por unidade: entrada, ajuste e consulta de saldo pelo GERENTE, baixa na criação do pedido e devolução no cancelamento.
-- Programa de pontos: crédito após pagamento aprovado e consulta de saldo (o resgate fica projetado).
+- Estoque por unidade: entrada e consulta de saldo pelo GERENTE, baixa na criação do pedido e devolução no cancelamento.
 - Auditoria das ações sensíveis (RN19).
 - Erro padronizado em JSON e documentação Swagger.
 
 ## Dados iniciais (seed)
 
-- 5 usuários, um por perfil: cliente, atendente, cozinha, gerente e administrador.
+- 5 usuários, um por perfil (cliente, atendente, cozinha, gerente e administrador), mais um usuário de serviço do totem com perfil ATENDENTE.
 - 2 unidades: uma com cozinha completa e outra com cozinha reduzida.
-- Cerca de 5 produtos no catálogo (tapioca, cuscuz recheado, bolo de macaxeira, suco regional e café), com 1 produto sazonal.
+- Cerca de 5 produtos no catálogo (tapioca, cuscuz recheado, bolo de macaxeira, suco regional e café).
 - Cardápio e estoque iniciais para cada unidade.
 
 ## Critérios do MVP
@@ -67,3 +64,7 @@
 | Pagamento recusado cancela o pedido, com mensagem coerente | Teste de pagamento |
 | Uma ação sensível gera registro de auditoria | Teste de auditoria |
 | `canalPedido` é registrado na criação e filtrável na listagem | `GET /pedidos?canalPedido=TOTEM` |
+
+## Fora do MVP (projetado)
+
+Programa de pontos e resgate, promoções, cadastro de unidades, produtos, cardápio e usuários pela API, sazonalidade, relatórios da matriz e os demais itens projetados no arquivo 02 ficam documentados.
