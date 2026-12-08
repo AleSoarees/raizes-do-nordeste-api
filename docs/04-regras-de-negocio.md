@@ -65,3 +65,4 @@
 - **D09 (status por perfil):** a cozinha prepara, o atendente entrega e o sistema muda o status após o pagamento (RN08).
 - **D10 (contrato do pedido):** o roteiro traz dois exemplos de criação de pedido: o da seção 5.5 não tem `unidadeId`, e o do anexo não tem `canalPedido`. O contrato adotado reúne os dois: `unidadeId`, `canalPedido`, `clienteId` (opcional), `itens` e `formaPagamento`.
 - **D11 (autenticação no totem):** o totem não é um usuário do estudo de caso. Para manter a autorização por perfil em todos os endpoints, ele usa credenciais de um usuário de serviço da unidade com perfil ATENDENTE (RN06).
+- **D13 (auditoria de ações do sistema):** a mudança de status feita pelo sistema após o pagamento (aprovação ou recusa) é registrada na auditoria em nome do usuário que solicitou o pagamento (RN19).
