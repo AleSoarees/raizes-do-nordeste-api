@@ -22,7 +22,7 @@
 
 | ID | Requisito |
 |---|---|
-| RNF09 | Organizar o código em camadas (API, Application, Domain, Infrastructure) |
+| RNF09 | Organizar o código em camadas no padrão MVC (controller, service, model e repository), com o gateway de pagamento e a configuração em pacotes próprios |
 | RNF10 | Padronizar o contrato da API: URLs no plural, IDs no path, status codes coerentes e erro em JSON único (`error`, `message`, `details`, `timestamp`, `path`) |
 | RNF11 | Documentar a API com OpenAPI/Swagger, refletindo os endpoints reais |
 | RNF12 | Versionar o banco com migrations e carga inicial (seed), consistentes com o DER |
