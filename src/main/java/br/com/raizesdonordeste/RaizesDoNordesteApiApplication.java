@@ -1,4 +1,4 @@
-package raizes_do_nordeste_api;
+package br.com.raizesdonordeste;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
