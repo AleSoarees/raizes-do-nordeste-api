@@ -2,6 +2,7 @@ services:
   banco:
     image: postgres:16
     container_name: raizes-postgres
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
