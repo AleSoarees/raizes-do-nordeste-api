@@ -10,16 +10,20 @@ import org.springframework.security.web.SecurityFilterChain;
 /**
  * Configuração de segurança da API.
  * Aqui eu libero apenas o Swagger, o login e o cadastro de cliente; todo o resto exige autenticação.
- * A validação do token JWT e a autorização por perfil entram na Fase 4.
+ * Os erros 401 e 403 saem no JSON padrão. A validação do token JWT entra na Fase 4.
  */
 @Configuration
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain filtroDeSeguranca(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filtroDeSeguranca(HttpSecurity http, ErroSegurancaHandler erroSeguranca)
+            throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sessao -> sessao.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(erros -> erros
+                        .authenticationEntryPoint(erroSeguranca)
+                        .accessDeniedHandler(erroSeguranca))
                 .authorizeHttpRequests(regras -> regras
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login", "/usuarios").permitAll()
