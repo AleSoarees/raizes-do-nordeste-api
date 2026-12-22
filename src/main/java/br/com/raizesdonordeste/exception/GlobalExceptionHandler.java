@@ -22,6 +22,12 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    @ExceptionHandler(CredenciaisInvalidasException.class)
+    public ResponseEntity<ErroResponse> tratarCredenciaisInvalidas(CredenciaisInvalidasException ex,
+                                                                   HttpServletRequest request) {
+        return resposta(401, "CREDENCIAIS_INVALIDAS", ex.getMessage(), List.of(), request);
+    }
+
     @ExceptionHandler(NaoEncontradoException.class)
     public ResponseEntity<ErroResponse> tratarNaoEncontrado(NaoEncontradoException ex, HttpServletRequest request) {
         return resposta(404, "NAO_ENCONTRADO", ex.getMessage(), ex.getDetalhes(), request);
