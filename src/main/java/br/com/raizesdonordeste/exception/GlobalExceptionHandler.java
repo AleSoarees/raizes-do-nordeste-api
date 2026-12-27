@@ -53,6 +53,11 @@ public class GlobalExceptionHandler {
         return resposta(401, "NAO_AUTENTICADO", "Token ausente, inválido ou expirado.", List.of(), request);
     }
 
+    @ExceptionHandler(ValidacaoException.class)
+    public ResponseEntity<ErroResponse> tratarValidacaoDeRegra(ValidacaoException ex, HttpServletRequest request) {
+        return resposta(422, "VALIDACAO", ex.getMessage(), ex.getDetalhes(), request);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErroResponse> tratarValidacao(MethodArgumentNotValidException ex, HttpServletRequest request) {
         List<DetalheErro> detalhes = ex.getBindingResult().getFieldErrors().stream()
