@@ -45,6 +45,13 @@ public class Estoque {
         this.quantidade = Math.addExact(this.quantidade, valor);
     }
 
+    public void baixar(int valor) {
+        if (valor <= 0 || valor > this.quantidade) {
+            throw new IllegalArgumentException("Quantidade inválida para a baixa.");
+        }
+        this.quantidade -= valor;
+    }
+
     public Long getId() {
         return id;
     }
