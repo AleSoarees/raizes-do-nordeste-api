@@ -33,6 +33,9 @@ import br.com.raizesdonordeste.model.Pedido;
 import br.com.raizesdonordeste.model.Perfil;
 import br.com.raizesdonordeste.model.Produto;
 import br.com.raizesdonordeste.model.StatusPedido;
+import br.com.raizesdonordeste.model.Pagamento;
+import br.com.raizesdonordeste.model.StatusPagamento;
+import br.com.raizesdonordeste.repository.PagamentoRepository;
 import br.com.raizesdonordeste.repository.EstoqueRepository;
 import br.com.raizesdonordeste.repository.PedidoRepository;
 import br.com.raizesdonordeste.repository.ProdutoRepository;
@@ -51,11 +54,12 @@ public class PedidoService {
     private final ProdutoUnidadeRepository produtoUnidadeRepository;
     private final EstoqueRepository estoqueRepository;
     private final AuditoriaService auditoriaService;
+    private final PagamentoRepository pagamentoRepository;
 
     public PedidoService(PedidoRepository pedidoRepository, UnidadeRepository unidadeRepository,
             UsuarioRepository usuarioRepository, ProdutoRepository produtoRepository,
             ProdutoUnidadeRepository produtoUnidadeRepository, EstoqueRepository estoqueRepository,
-            AuditoriaService auditoriaService) {
+            AuditoriaService auditoriaService, PagamentoRepository pagamentoRepository) {
         this.pedidoRepository = pedidoRepository;
         this.unidadeRepository = unidadeRepository;
         this.usuarioRepository = usuarioRepository;
@@ -63,6 +67,7 @@ public class PedidoService {
         this.produtoUnidadeRepository = produtoUnidadeRepository;
         this.estoqueRepository = estoqueRepository;
         this.auditoriaService = auditoriaService;
+        this.pagamentoRepository = pagamentoRepository;
     }
 
     @Transactional
@@ -185,6 +190,8 @@ public class PedidoService {
 
         if (cancelamento) {
             devolverEstoque(pedido);
+            pagamentoRepository.findByPedidoIdAndStatus(pedido.getId(), StatusPagamento.APROVADO)
+                    .ifPresent(Pagamento::estornar);
         }
 
         auditoriaService.registrar(usuarioId,
@@ -195,7 +202,7 @@ public class PedidoService {
         return StatusPedidoResponse.de(pedido);
     }
 
-    private void devolverEstoque(Pedido pedido) {
+    public void devolverEstoque(Pedido pedido) {
         // Mesma ordem de bloqueio usada na baixa
         pedido.getItens().stream()
                 .sorted(Comparator.comparing(ItemPedido::getProdutoId))
