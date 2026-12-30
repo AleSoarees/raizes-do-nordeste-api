@@ -1,0 +1,875 @@
+{
+    "info":  {
+                 "name":  "Raízes do Nordeste",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:8080"
+                     },
+                     {
+                         "key":  "senha",
+                         "value":  "Senha@123"
+                     },
+                     {
+                         "key":  "unidadeId",
+                         "value":  "1"
+                     },
+                     {
+                         "key":  "produtoId",
+                         "value":  "1"
+                     },
+                     {
+                         "key":  "tokenCliente",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "tokenAtendente",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "tokenCozinha",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "tokenGerente",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "tokenAdmin",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "emailNovo",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "pedidoId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "pedidoRecusadoId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "pagamentoId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "chaveFalha",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "chaveAprovado",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "chaveRecusado",
+                         "value":  ""
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "Auth",
+                     "item":  [
+                                  {
+                                      "name":  "Login Cliente (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.collectionVariables.set(\"tokenCliente\", pm.response.json().accessToken);",
+                                                                                    "pm.test(\"Sem senha na resposta\", () =\u003e pm.expect(pm.response.text()).to.not.include(\"senha\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/auth/login",
+                                                      "body":  {
+                                                                   "raw":  "{ \"email\": \"cliente@raizes.com\", \"senha\": \"{{senha}}\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Login Atendente (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.collectionVariables.set(\"tokenAtendente\", pm.response.json().accessToken);",
+                                                                                    "pm.test(\"Sem senha na resposta\", () =\u003e pm.expect(pm.response.text()).to.not.include(\"senha\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/auth/login",
+                                                      "body":  {
+                                                                   "raw":  "{ \"email\": \"atendente.recife@raizes.com\", \"senha\": \"{{senha}}\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Login Cozinha (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.collectionVariables.set(\"tokenCozinha\", pm.response.json().accessToken);",
+                                                                                    "pm.test(\"Sem senha na resposta\", () =\u003e pm.expect(pm.response.text()).to.not.include(\"senha\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/auth/login",
+                                                      "body":  {
+                                                                   "raw":  "{ \"email\": \"cozinha.recife@raizes.com\", \"senha\": \"{{senha}}\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Login Gerente (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.collectionVariables.set(\"tokenGerente\", pm.response.json().accessToken);",
+                                                                                    "pm.test(\"Sem senha na resposta\", () =\u003e pm.expect(pm.response.text()).to.not.include(\"senha\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/auth/login",
+                                                      "body":  {
+                                                                   "raw":  "{ \"email\": \"gerente.recife@raizes.com\", \"senha\": \"{{senha}}\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Login Admin (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.collectionVariables.set(\"tokenAdmin\", pm.response.json().accessToken);",
+                                                                                    "pm.test(\"Sem senha na resposta\", () =\u003e pm.expect(pm.response.text()).to.not.include(\"senha\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/auth/login",
+                                                      "body":  {
+                                                                   "raw":  "{ \"email\": \"admin@raizes.com\", \"senha\": \"{{senha}}\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Cadastrar cliente (201)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 201\", () =\u003e pm.response.to.have.status(201));",
+                                                                                    "pm.test(\"Perfil CLIENTE\", () =\u003e pm.expect(pm.response.json().perfil).to.eql(\"CLIENTE\"));",
+                                                                                    "pm.test(\"Sem senha na resposta\", () =\u003e pm.expect(pm.response.text()).to.not.include(\"senha\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    },
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.collectionVariables.set(\"emailNovo\", \"postman.\" + Date.now() + \"@raizes.com\");"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "prerequest"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/usuarios",
+                                                      "body":  {
+                                                                   "raw":  "{ \"nome\": \"Cliente Postman\", \"email\": \"{{emailNovo}}\", \"senha\": \"{{senha}}\", \"consentimentoFidelidade\": true }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Unidades",
+                     "item":  [
+                                  {
+                                      "name":  "Listar unidades (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/unidades"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Cardápio da unidade (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/unidades/{{unidadeId}}/cardapio"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Pedidos",
+                     "item":  [
+                                  {
+                                      "name":  "Criar pedido (201)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 201\", () =\u003e pm.response.to.have.status(201));",
+                                                                                    "pm.test(\"Status AGUARDANDO_PAGAMENTO\", () =\u003e pm.expect(pm.response.json().status).to.eql(\"AGUARDANDO_PAGAMENTO\"));",
+                                                                                    "const id = pm.response.json().id;",
+                                                                                    "pm.collectionVariables.set(\"pedidoId\", id);",
+                                                                                    "console.log(\"SELECT * FROM auditoria WHERE acao = \u0027CRIACAO_PEDIDO\u0027 AND entidade_id = \" + id + \";\");"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"unidadeId\": {{unidadeId}}, \"canalPedido\": \"APP\", \"itens\": [ { \"produtoId\": {{produtoId}}, \"quantidade\": 1 } ], \"formaPagamento\": \"MOCK\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Criar pedido para recusa (201)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 201\", () =\u003e pm.response.to.have.status(201));",
+                                                                                    "pm.collectionVariables.set(\"pedidoRecusadoId\", pm.response.json().id);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"unidadeId\": {{unidadeId}}, \"canalPedido\": \"APP\", \"itens\": [ { \"produtoId\": {{produtoId}}, \"quantidade\": 1 } ], \"formaPagamento\": \"MOCK\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Pagamentos",
+                     "item":  [
+                                  {
+                                      "name":  "Falha do gateway (202)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 202\", () =\u003e pm.response.to.have.status(202));",
+                                                                                    "pm.test(\"Status PENDENTE\", () =\u003e pm.expect(pm.response.json().status).to.eql(\"PENDENTE\"));",
+                                                                                    "pm.test(\"Pedido AGUARDANDO_PAGAMENTO\", () =\u003e pm.expect(pm.response.json().pedido.status).to.eql(\"AGUARDANDO_PAGAMENTO\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    },
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.collectionVariables.set(\"chaveFalha\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "prerequest"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pagamentos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"pedidoId\": {{pedidoId}}, \"chaveIdempotencia\": \"{{chaveFalha}}\", \"simulacao\": \"FALHA\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Pagamento aprovado (201)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 201\", () =\u003e pm.response.to.have.status(201));",
+                                                                                    "pm.test(\"Status APROVADO\", () =\u003e pm.expect(pm.response.json().status).to.eql(\"APROVADO\"));",
+                                                                                    "pm.test(\"Pedido EM_PREPARO\", () =\u003e pm.expect(pm.response.json().pedido.status).to.eql(\"EM_PREPARO\"));",
+                                                                                    "pm.collectionVariables.set(\"pagamentoId\", pm.response.json().id);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    },
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.collectionVariables.set(\"chaveAprovado\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "prerequest"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pagamentos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"pedidoId\": {{pedidoId}}, \"chaveIdempotencia\": \"{{chaveAprovado}}\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Chave repetida (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\"Mesmo pagamento\", () =\u003e pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"pagamentoId\"))));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pagamentos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"pedidoId\": {{pedidoId}}, \"chaveIdempotencia\": \"{{chaveAprovado}}\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Pagamento recusado (201)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 201\", () =\u003e pm.response.to.have.status(201));",
+                                                                                    "pm.test(\"Status RECUSADO\", () =\u003e pm.expect(pm.response.json().status).to.eql(\"RECUSADO\"));",
+                                                                                    "pm.test(\"Pedido CANCELADO\", () =\u003e pm.expect(pm.response.json().pedido.status).to.eql(\"CANCELADO\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    },
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.collectionVariables.set(\"chaveRecusado\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "prerequest"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pagamentos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"pedidoId\": {{pedidoRecusadoId}}, \"chaveIdempotencia\": \"{{chaveRecusado}}\", \"simulacao\": \"RECUSADO\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Marcar PRONTO (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\"Status PRONTO\", () =\u003e pm.expect(pm.response.json().status).to.eql(\"PRONTO\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCozinha}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos/{{pedidoId}}/status",
+                                                      "body":  {
+                                                                   "raw":  "{ \"status\": \"PRONTO\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Marcar ENTREGUE (200)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\"Status ENTREGUE\", () =\u003e pm.expect(pm.response.json().status).to.eql(\"ENTREGUE\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenAtendente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos/{{pedidoId}}/status",
+                                                      "body":  {
+                                                                   "raw":  "{ \"status\": \"ENTREGUE\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Estoque",
+                     "item":  [
+                                  {
+                                      "name":  "Entrada de estoque (201)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 201\", () =\u003e pm.response.to.have.status(201));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenGerente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/estoque/entradas",
+                                                      "body":  {
+                                                                   "raw":  "{ \"unidadeId\": {{unidadeId}}, \"produtoId\": {{produtoId}}, \"quantidade\": 1 }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Erros",
+                     "item":  [
+                                  {
+                                      "name":  "Sem token (401)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 401\", () =\u003e pm.response.to.have.status(401));",
+                                                                                    "pm.test(\"Erro NAO_AUTENTICADO\", () =\u003e pm.expect(pm.response.json().error).to.eql(\"NAO_AUTENTICADO\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Perfil sem permissão (403)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 403\", () =\u003e pm.response.to.have.status(403));",
+                                                                                    "pm.test(\"Erro ACESSO_NEGADO\", () =\u003e pm.expect(pm.response.json().error).to.eql(\"ACESSO_NEGADO\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/estoque?unidadeId={{unidadeId}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Campo ausente (422)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 422\", () =\u003e pm.response.to.have.status(422));",
+                                                                                    "pm.test(\"Erro VALIDACAO\", () =\u003e pm.expect(pm.response.json().error).to.eql(\"VALIDACAO\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"unidadeId\": {{unidadeId}}, \"itens\": [ { \"produtoId\": {{produtoId}}, \"quantidade\": 1 } ], \"formaPagamento\": \"MOCK\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Quantidade negativa (422)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 422\", () =\u003e pm.response.to.have.status(422));",
+                                                                                    "pm.test(\"Erro VALIDACAO\", () =\u003e pm.expect(pm.response.json().error).to.eql(\"VALIDACAO\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"unidadeId\": {{unidadeId}}, \"canalPedido\": \"APP\", \"itens\": [ { \"produtoId\": {{produtoId}}, \"quantidade\": -1 } ], \"formaPagamento\": \"MOCK\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Produto inexistente (404)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 404\", () =\u003e pm.response.to.have.status(404));",
+                                                                                    "pm.test(\"Erro NAO_ENCONTRADO\", () =\u003e pm.expect(pm.response.json().error).to.eql(\"NAO_ENCONTRADO\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"unidadeId\": {{unidadeId}}, \"canalPedido\": \"APP\", \"itens\": [ { \"produtoId\": 999999, \"quantidade\": 1 } ], \"formaPagamento\": \"MOCK\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Estoque insuficiente (409)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\"Status 409\", () =\u003e pm.response.to.have.status(409));",
+                                                                                    "pm.test(\"Erro ESTOQUE_INSUFICIENTE\", () =\u003e pm.expect(pm.response.json().error).to.eql(\"ESTOQUE_INSUFICIENTE\"));"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{tokenCliente}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pedidos",
+                                                      "body":  {
+                                                                   "raw":  "{ \"unidadeId\": {{unidadeId}}, \"canalPedido\": \"APP\", \"itens\": [ { \"produtoId\": {{produtoId}}, \"quantidade\": 100000 } ], \"formaPagamento\": \"MOCK\" }",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 }
+             ]
+}
