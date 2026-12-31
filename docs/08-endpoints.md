@@ -9,6 +9,8 @@ Descrevo aqui o contrato da API que vou implementar: o que cada endpoint faz, o 
 - Os perfis são CLIENTE, ATENDENTE, COZINHA, GERENTE e ADMIN. O funcionário só acessa a unidade a que está vinculado, e o cliente só acessa os próprios pedidos (RN21).
 - As listagens são paginadas com `page` (começa em 1) e `limit` (padrão 10).
 - Datas seguem o formato ISO 8601 em UTC, e valores em reais usam duas casas decimais.
+- Nos endpoints com corpo, um JSON inválido devolve 400 (REQUISICAO_INVALIDA).
+- Nas listagens, defini que `limit` vai até 100.
 
 Formato das listagens:
 
