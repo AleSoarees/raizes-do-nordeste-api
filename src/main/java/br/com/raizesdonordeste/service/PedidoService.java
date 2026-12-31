@@ -47,6 +47,8 @@ import jakarta.persistence.criteria.Predicate;
 @Service
 public class PedidoService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PedidoService.class);
+
     private final PedidoRepository pedidoRepository;
     private final UnidadeRepository unidadeRepository;
     private final UsuarioRepository usuarioRepository;
@@ -145,6 +147,10 @@ public class PedidoService {
         };
         if (!permitido) {
             throw new AcessoNegadoException("Você não tem acesso a este pedido.");
+        }
+        if (perfil != Perfil.CLIENTE && pedido.getClienteId() != null) {
+            log.info("Acesso a dados pessoais: usuarioId={} perfil={} clienteId={} pedidoId={}",
+                    usuarioId, perfil, pedido.getClienteId(), pedido.getId());
         }
         return PedidoDetalheResponse.de(pedido);
     }

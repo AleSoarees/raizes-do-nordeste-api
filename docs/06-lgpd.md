@@ -37,9 +37,10 @@
 | Autorização por perfil, com equipe restrita à sua unidade | RNF03 |
 | Minimização e respostas sem dados pessoais desnecessários | RNF04 |
 | Auditoria das ações sensíveis (o registro de acesso a dados pessoais de outros usuários, RF39, é projetado) | RN19 |
+| Registro, no log da aplicação, da consulta feita pela equipe ao pedido de um cliente identificado (só ids e perfil). A gravação desse acesso no banco (RF39) é projetada | RNF04 |
 
 ## 5. Retenção e anonimização
 
 - **Conta ativa:** os dados ficam enquanto a conta existir.
 - **Pedido de exclusão:** nome e e-mail são trocados por valores genéricos, e pontos e consentimentos são removidos. Os pedidos permanecem, sem vínculo com a pessoa, para o registro financeiro.
-- **Auditoria:** guardada por 12 meses, apenas com o identificador do usuário.
+- **Auditoria:** guardada por 12 meses, apenas com o identificador do usuário. Defini a exclusão automática após esse prazo como projetada: hoje nenhum registro é apagado.
